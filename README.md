@@ -164,7 +164,7 @@ The enclosures were designed in **SolidWorks** and 3D-printed in PLA+. Modules c
   <img src="docs/images/05-final-product/web-dashboard.jpg" width="70%" alt="ZapLink web dashboard">
 </p>
 
-**Demo video:** [`docs/media/zaplink-demo.mp4`](docs/media/zaplink-demo.mp4)
+**Early PCB testing video:** [`docs/media/early-pcb-testing-demo.mp4`](docs/media/early-pcb-testing-demo.mp4). This recording is from an early stage of PCB bring-up and testing; it does not show the final enclosed product.
 
 ### Power consumption (self-draw)
 
@@ -237,7 +237,7 @@ Libraries (installed automatically): Adafruit GFX, Adafruit SH110X, WiFiManager,
 └── docs/
     ├── ZapLink-Project-Report.pdf
     ├── images/                  concept, PCB, enclosure, assembly, final product
-    └── media/                   demo video
+    └── media/                   early PCB testing video
 ```
 
 ## Design Challenges
