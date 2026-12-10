@@ -1,0 +1,29 @@
+# ── Secrets (never commit) ─────────────────────────────
+firmware/master-esp32/include/secrets.h
+
+# ── Local-only material kept out of the repo ───────────
+_to_delete/
+
+# ── OS / editor ────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+
+# ── PlatformIO ─────────────────────────────────────────
+.pio/
+
+# ── Altium Designer (auto-generated) ───────────────────
+**/__Previews/
+**/History/
+Project Logs*/
+Project Outputs*/
+*.PcbDoc.htm
+**/*.ldb
+*.metadata
+*.PrjPcbStructure
+*.PrjMbdStructure
+CompareHistory/
+
+# ── SolidWorks temp / lock files ───────────────────────
+~$*
+*.SLDBAK
