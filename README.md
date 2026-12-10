@@ -1,22 +1,8 @@
-<div align="center">
+# ZapLink: Modular Smart Power Strip
 
-# ZapLink
+ZapLink is a modular power strip with per-socket energy monitoring and remote control, developed by Team Tekio for the EN1190 Engineering Design Project at the Department of Electronic and Telecommunication Engineering, University of Moratuwa.
 
-### A Modular Smart Power Strip with Per-Socket Energy Monitoring
-
-*Developed as part of EN1190 Engineering Design Project, University of Moratuwa*
-
-![Platform](https://img.shields.io/badge/MCU-ESP32%20%2B%20ATtiny814-orange)
-![Firmware](https://img.shields.io/badge/firmware-PlatformIO%20%7C%20Arduino-blue)
-![PCB](https://img.shields.io/badge/PCB-Altium%20Designer-a5915f)
-![Cloud](https://img.shields.io/badge/cloud-Firebase%20RTDB-ffca28)
-![Module](https://img.shields.io/badge/EN1190-Engineering%20Design%20Project-lightgrey)
-
-<img src="docs/images/05-final-product/zaplink-strip-and-module.jpg" width="720" alt="ZapLink base unit with modular sockets attached and one module detached">
-
-</div>
-
----
+![ZapLink base unit with modular sockets attached and one module detached](docs/images/05-final-product/zaplink-strip-and-module.jpg)
 
 ## Overview
 
@@ -26,8 +12,6 @@ Conventional power strips provide a fixed number of outlets and no visibility in
 - **Per-socket monitoring and control:** each socket has a dedicated energy-metering IC, relay and touch switch. The base unit collects current and power readings from every socket, presents them on an OLED display and synchronises them with a web dashboard that supports remote switching and timers.
 
 A user survey conducted during the project found that **72%** of respondents regularly experience a shortage of power sockets, and **75.8%** of those indicated that an ideal strip would offer between 4 and 6 sockets.
-
-> ZapLink was developed by **Team Tekio** for **EN1190 – Engineering Design Project**, Department of Electronic and Telecommunication Engineering, University of Moratuwa.
 
 ## Features
 
