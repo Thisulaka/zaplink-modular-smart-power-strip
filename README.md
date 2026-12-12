@@ -215,11 +215,19 @@ Libraries (installed automatically): Adafruit GFX, Adafruit SH110X, WiFiManager,
 └── environment/    { d_current, d_power, temperature }
 ```
 
+## Web Dashboard
+
+The dashboard in [`dashboard/`](dashboard/) is a static website built with HTML, Tailwind CSS and Firebase. Users sign in, link their power strips by Device ID, switch individual sockets, set socket timers and view live and monthly energy data. See the [dashboard README](dashboard/README.md) for setup.
+
+1. Copy `dashboard/firebase-config.example.js` to `dashboard/firebase-config.js` and add your Firebase web app config.
+2. Serve the folder over HTTP, e.g. `cd dashboard && python3 -m http.server 8000`, then open `http://localhost:8000`.
+
 ## Repository Structure
 
 ```
 .
 ├── README.md
+├── dashboard/                   Firebase web dashboard (HTML, Tailwind CSS, JavaScript)
 ├── firmware/
 │   ├── master-esp32/            ESP32 master (PlatformIO)
 │   ├── slave_module/            ATtiny814 firmware for modular units

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                colors: {
+                  "tertiary-container": "#ff9687",
+                  "secondary-container": "#2d2fc6",
+                  "on-secondary": "#0b00aa",
+                  "inverse-surface": "#dde2f6",
+                  "outline": "#869486",
+                  "on-tertiary-container": "#8e0505",
+                  "on-tertiary": "#690001",
+                  "error-container": "#93000a",
+                  "inverse-primary": "#006d37",
+                  "secondary": "#c0c1ff",
+                  "background": "#0d1321",
+                  "surface-container-highest": "#2f3444",
+                  "surface-tint": "#4ae183",
+                  "on-tertiary-fixed": "#410000",
+                  "on-tertiary-fixed-variant": "#910807",
+                  "primary-container": "#2ecc71",
+                  "primary-fixed-dim": "#4ae183",
+                  "surface-container-low": "#161b2a",
+                  "surface": "#0d1321",
+                  "primary-fixed": "#6bfe9c",
+                  "on-secondary-fixed-variant": "#2a2cc3",
+                  "on-error-container": "#ffdad6",
+                  "on-surface-variant": "#bbcbbb",
+                  "outline-variant": "#3d4a3e",
+                  "on-surface": "#dde2f6",
+                  "on-error": "#690005",
+                  "surface-container-lowest": "#080e1c",
+                  "on-background": "#dde2f6",
+                  "surface-variant": "#2f3444",
+                  "on-secondary-fixed": "#04006d",
+                  "error": "#ffb4ab",
+                  "surface-container": "#1a1f2e",
+                  "secondary-fixed": "#e1e0ff",
+                  "primary": "#54e98a",
+                  "on-secondary-container": "#afb2ff",
+                  "tertiary-fixed": "#ffdad5",
+                  "on-primary-container": "#005027",
+                  "inverse-on-surface": "#2a303f",
+                  "tertiary": "#ffbfb5",
+                  "secondary-fixed-dim": "#c0c1ff",
+                  "on-primary-fixed": "#00210c",
+                  "on-primary-fixed-variant": "#005228",
+                  "on-primary": "#003919",
+                  "surface-dim": "#0d1321",
+                  "surface-bright": "#333948",
+                  "surface-container-high": "#242a39",
+                  "tertiary-fixed-dim": "#ffb4a9"
+                },
+                fontFamily: {
+                  "headline": ["Manrope"],
+                  "body": ["Inter"],
+                  "label": ["Inter"]
+                },
+                borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+              },
+            },
+          }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .liquid-light { background: linear-gradient(135deg, #54e98a 0%, #2ecc71 100%); }
+    </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden">
+
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-secondary-container/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] bg-primary/5 rounded-full blur-[100px]"></div>
+
+<div class="w-full max-w-md relative z-10">
+    <div class="flex flex-col items-center mb-12">
+        <div class="w-16 h-16 mb-6 rounded-2xl bg-surface-container flex items-center justify-center shadow-2xl">
+            <span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+        </div>
+        <h1 class="font-headline font-black tracking-[0.2em] text-primary text-2xl mb-2">ZapLink</h1>
+        <div class="h-[2px] w-8 bg-primary-container rounded-full"></div>
+    </div>
+
+    <div class="bg-surface-container-low rounded-lg p-8 md:p-10 shadow-2xl relative overflow-hidden">
+        <div class="mb-10 text-center">
+            <h2 id="auth-title" class="font-headline text-3xl font-bold tracking-tight mb-3">System Login</h2>
+            <p id="auth-subtitle" class="text-on-surface-variant text-sm font-light">Access your modular power network</p>
+
+        </div>
+
+        <form class="space-y-6" id="auth-form">
+            <div class="space-y-2">
+                <label class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant ml-1">Terminal ID / Email</label>
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-outline text-xl group-focus-within:text-primary transition-colors">alternate_email</span>
+                    </div>
+                    <input id="email" required class="w-full bg-surface-container-lowest border-none rounded-sm py-4 pl-12 pr-4 text-on-surface placeholder:text-outline/50 focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="name@network.sys" type="email"/>
+                </div>
+            </div>
+
+            <div id="device-field" class="space-y-2" style="display: none;">
+                <label class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant ml-1">Hardware Serial (Device ID)</label>
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-outline text-xl group-focus-within:text-primary transition-colors">developer_board</span>
+                    </div>
+                    <input id="deviceId" class="w-full bg-surface-container-lowest border-none rounded-sm py-4 pl-12 pr-4 text-on-surface placeholder:text-outline/50 focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="e.g. HUB-001"/>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex justify-between items-center ml-1">
+                    <label class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant">Security Key</label>
+                    <a class="font-label text-[10px] tracking-widest uppercase text-primary hover:text-primary-fixed transition-colors" href="#">Recover</a>
+                </div>
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-outline text-xl group-focus-within:text-primary transition-colors">lock</span>
+                    </div>
+                    <input id="password" required class="w-full bg-surface-container-lowest border-none rounded-sm py-4 pl-12 pr-4 text-on-surface placeholder:text-outline/50 focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="••••••••" type="password"/>
+                </div>
+            </div>
+
+            <button id="submit-btn" class="w-full liquid-light text-on-primary-fixed font-headline font-extrabold py-4 rounded-sm shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 group" type="submit">
+                <span id="btn-text">Initialize Session</span>
+                <span class="material-symbols-outlined text-xl group-hover:translate-x-1 transition-transform">power_settings_new</span>
+            </button>
+            <p id="auth-error" class="text-error text-sm text-center mt-4 hidden"></p>
+        </form>
+    </div>
+
+    <div class="mt-8 flex justify-center">
+        <p class="text-on-surface-variant text-sm">
+            <span id="toggle-msg">New to the monolith?</span>
+            <button id="toggle-mode" class="text-primary font-bold ml-1 hover:underline underline-offset-4 decoration-2 transition-all">Create Account</button>
+        </p>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app-check.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
+    import { getDatabase, ref, get, set, update } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-database.js";
+    import { firebaseConfig, RECAPTCHA_SITE_KEY } from "./firebase-config.js";
+
+        const app = initializeApp(firebaseConfig);
+
+    initializeAppCheck(app, {
+        provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+        isTokenAutoRefreshEnabled: true
+    });
+
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    let isSignUpMode = false;
+
+    const toggleBtn = document.getElementById('toggle-mode');
+    const authTitle = document.getElementById('auth-title');
+    const authSubtitle = document.getElementById('auth-subtitle');
+    const btnText = document.getElementById('btn-text');
+    const deviceField = document.getElementById('device-field');
+    const toggleMsg = document.getElementById('toggle-msg');
+
+    toggleBtn.addEventListener('click', () => {
+        isSignUpMode = !isSignUpMode;
+        authTitle.innerText = isSignUpMode ? "Create Account" : "System Login";
+        authSubtitle.innerText = isSignUpMode ? "Register your terminal and hardware" : "Access your modular power network";
+        btnText.innerText = isSignUpMode ? "Register & Initialize" : "Initialize Session";
+        toggleMsg.innerText = isSignUpMode ? "Already a member?" : "New to the monolith?";
+        toggleBtn.innerText = isSignUpMode ? "Login Instead" : "Create Account";
+        deviceField.style.display = isSignUpMode ? "block" : "none";
+        document.getElementById('deviceId').required = isSignUpMode;
+    });
+
+    const loginForm = document.getElementById('auth-form');
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const deviceId = document.getElementById('deviceId').value.trim();
+        const submitBtn = document.getElementById('submit-btn');
+
+        submitBtn.disabled = true;
+        const originalBtnText = btnText.innerText;
+        btnText.innerText = "Processing...";
+
+        try {
+            if (isSignUpMode) {
+                // Check if Device ID is already registered
+                const deviceRef = ref(db, `registered_devices/${deviceId}`);
+                const deviceSnap = await get(deviceRef);
+
+                if (deviceSnap.exists()) {
+                    throw new Error("This Device ID is already linked to another account.");
+                }
+
+                // Create User (Firebase natively blocks duplicate emails)
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const uid = userCredential.user.uid;
+
+                // Atomically update both user metadata and the global device registry
+                const updates = {};
+                updates[`user_metadata/${uid}`] = {
+                    assigned_device: deviceId,
+                    created_at: new Date().toISOString()
+                };
+                updates[`registered_devices/${deviceId}`] = uid;
+
+                await update(ref(db), updates);
+
+                alert("Registration Successful!");
+                window.location.href = 'devices.html';
+
+            } else {
+                // Login Logic
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                const snapshot = await get(ref(db, `user_metadata/${userCredential.user.uid}/assigned_device`));
+                
+                if (snapshot.exists()) {
+                    window.location.href = 'devices.html';
+                } else {
+                    showError("Security Alert: No hardware linked to this account.");
+                }
+            }
+        } catch (error) {
+            let message = error.message;
+            if (error.code === 'auth/email-already-in-use') {
+                message = "This email is already registered. Please login instead.";
+            }
+            showError(message);
+            btnText.innerText = originalBtnText;
+            submitBtn.disabled = false;
+        }
+    });
+
+    function showError(msg) {
+        const el = document.getElementById('auth-error');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        btnText.innerText = originalBtnText;
+        submitBtn.disabled = false;
+}
+
+
+</script>
+</body>
+</html>

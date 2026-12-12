@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#ff9687",
+              "secondary-container": "#2d2fc6",
+              "on-secondary": "#0b00aa",
+              "inverse-surface": "#dde2f6",
+              "outline": "#869486",
+              "on-tertiary-container": "#8e0505",
+              "on-tertiary": "#690001",
+              "error-container": "#93000a",
+              "inverse-primary": "#006d37",
+              "secondary": "#c0c1ff",
+              "background": "#0d1321",
+              "surface-container-highest": "#2f3444",
+              "surface-tint": "#4ae183",
+              "on-tertiary-fixed": "#410000",
+              "on-tertiary-fixed-variant": "#910807",
+              "primary-container": "#2ecc71",
+              "primary-fixed-dim": "#4ae183",
+              "surface-container-low": "#161b2a",
+              "surface": "#0d1321",
+              "primary-fixed": "#6bfe9c",
+              "on-secondary-fixed-variant": "#2a2cc3",
+              "on-error-container": "#ffdad6",
+              "on-surface-variant": "#bbcbbb",
+              "outline-variant": "#3d4a3e",
+              "on-surface": "#dde2f6",
+              "on-error": "#690005",
+              "surface-container-lowest": "#080e1c",
+              "on-background": "#dde2f6",
+              "surface-variant": "#2f3444",
+              "on-secondary-fixed": "#04006d",
+              "error": "#ffb4ab",
+              "surface-container": "#1a1f2e",
+              "secondary-fixed": "#e1e0ff",
+              "primary": "#54e98a",
+              "on-secondary-container": "#afb2ff",
+              "tertiary-fixed": "#ffdad5",
+              "on-primary-container": "#005027",
+              "inverse-on-surface": "#2a303f",
+              "tertiary": "#ffbfb5",
+              "secondary-fixed-dim": "#c0c1ff",
+              "on-primary-fixed": "#00210c",
+              "on-primary-fixed-variant": "#005228",
+              "on-primary": "#003919",
+              "surface-dim": "#0d1321",
+              "surface-bright": "#333948",
+              "surface-container-high": "#242a39",
+              "tertiary-fixed-dim": "#ffb4a9"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+</head>
+<body class="bg-[#0d1321] text-[#dde2f6] font-['Inter'] min-h-screen pb-32">
+
+
+<header class="bg-[#0d1321] fixed top-0 w-full z-[100] border-b border-outline-variant/10">
+    <div class="flex justify-between items-center px-6 py-4 w-full">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant/20"></div>
+        </div>
+        <h1 class="font-['Manrope'] font-black tracking-[0.2em] text-[#54e98a] text-xl">ZapLink</h1>
+        <button id="logout-btn" class="text-slate-500 hover:text-red-400 transition-colors">
+            <span class="material-symbols-outlined">logout</span>
+        </button>
+    </div>
+</header>
+
+<main class="pt-24 px-6 max-w-5xl mx-auto mt-6">
+    <section class="mb-12">
+        <h2 class="font-['Manrope'] font-extrabold text-4xl mb-2">Network Hub</h2>
+        <p class="text-slate-400">System-wide performance monitoring.</p>
+    </section>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white/5 border border-white/10 p-8 rounded-2xl">
+            <span class="material-symbols-outlined text-[#54e98a] mb-4">account_tree</span>
+            <h3 class="text-xs font-bold uppercase opacity-50 mb-1">Active Nodes</h3>
+            <p id="active-nodes" class="text-4xl font-black font-['Manrope']">--</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 p-8 rounded-2xl">
+            <span class="material-symbols-outlined text-[#54e98a] mb-4">thermostat</span>
+            <h3 class="text-xs font-bold uppercase opacity-50 mb-1">Avg. Temp</h3>
+            <p id="avg-temp" class="text-4xl font-black font-['Manrope']">--°C</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 p-8 rounded-2xl">
+            <span class="material-symbols-outlined text-[#54e98a] mb-4">verified_user</span>
+            <h3 class="text-xs font-bold uppercase opacity-50 mb-1">System Health</h3>
+            <p id="system-health" class="text-4xl font-black font-['Manrope']">--%</p>
+        </div>
+    </div>
+
+    
+
+    <section class="mt-10">
+        <h3 class="font-['Manrope'] font-bold text-2xl mb-1">Monthly Energy</h3>
+        <p class="text-slate-400 text-sm mb-6">Current month usage across all devices</p>
+        <div id="monthly-energy-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4"></div>
+        <div class="bg-white/5 border border-white/10 p-6 rounded-2xl flex justify-between items-center">
+            <div>
+                <span class="material-symbols-outlined text-[#54e98a] mb-1">electric_bolt</span>
+                <h3 class="text-xs font-bold uppercase opacity-50">Total This Month</h3>
+            </div>
+            <p id="total-monthly" class="text-2xl font-black font-['Manrope'] text-[#54e98a]">-- kWh</p>
+        </div>
+    </section>
+</main>
+
+
+<nav class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-50">
+    <div class="bg-[#1a1f2e]/70 backdrop-blur-xl rounded-full shadow-[0_20px_40px_rgba(0,0,0,0.4)] px-2 py-2 flex justify-around items-center">
+        <a class="flex flex-col items-center justify-center bg-[#2ecc71] text-[#00210c] rounded-full px-6 py-2 shadow-[0_0_15px_rgba(84,233,138,0.3)]" href="overview.html">
+            <span class="material-symbols-outlined mb-1">grid_view</span>
+            <span class="font-['Inter'] font-medium text-[10px] tracking-widest uppercase">Overview</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-400 px-6 py-2 hover:text-white" href="devices.html">
+            <span class="material-symbols-outlined mb-1">power</span>
+            <span class="font-['Inter'] font-medium text-[10px] tracking-widest uppercase">Devices</span>
+        </a>
+    </div>
+</nav>
+
+
+
+<script type="module">
+    import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app-check.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
+    import { getDatabase, ref, onValue, get, update } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-database.js";
+    import { firebaseConfig, RECAPTCHA_SITE_KEY } from "./firebase-config.js";
+
+        const app = initializeApp(firebaseConfig);
+
+    initializeAppCheck(app, {
+        provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+        isTokenAutoRefreshEnabled: true
+    });
+
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    let activeListeners = {};
+    let deviceTemperatures = {};
+    let deviceMonthlyEnergy = {};
+
+    // 1. Protection Check: Kick unauthenticated users back to index.html
+    onAuthStateChanged(auth, (user) => {
+        if (!user) {
+            window.location.href = 'index.html'; 
+        } else {
+            initializeOverviewMetrics(user.uid);
+        }
+    });
+
+    // 2. Data Linking: Fetch the specific user's primary & secondary nodes
+    function initializeOverviewMetrics(uid) {
+        onValue(ref(db, `user_metadata/${uid}`), (snapshot) => {
+            const userData = snapshot.val();
+            if (!userData) {
+                document.getElementById('active-nodes').innerText = "00";
+                document.getElementById('avg-temp').innerText = "--°C";
+                document.getElementById('system-health').innerText = "100%";
+                return;
+            }
+
+            let deviceIds = [];
+            if (userData.assigned_device) deviceIds.push(userData.assigned_device);
+            if (userData.secondary_devices) {
+                deviceIds.push(...Object.keys(userData.secondary_devices));
+            }
+
+            // Set Total Active Nodes count
+            document.getElementById('active-nodes').innerText = String(deviceIds.length).padStart(2, '0');
+
+            // Attach listeners to gather environment metrics from each owned device
+            deviceIds.forEach(id => {
+                if (!activeListeners[id]) {
+                    checkAndRollup(id);
+
+                    activeListeners[id] = onValue(ref(db, `devices/${id}`), (deviceSnap) => {
+                        const deviceData = deviceSnap.val();
+
+                        if (deviceData?.environment?.temperature) {
+                            deviceTemperatures[id] = parseFloat(deviceData.environment.temperature);
+                        } else {
+                            deviceTemperatures[id] = null;
+                        }
+                        calculateNetworkAverages();
+
+                        const monthKey = getSLMonth();
+                        deviceMonthlyEnergy[id] = {
+                            name: deviceData?.info?.name || id,
+                            value: parseFloat(deviceData?.monthly_energy?.[monthKey] || 0)
+                        };
+                        updateMonthlyDisplay();
+                    });
+                }
+            });
+        });
+    }
+
+    // 3. Calculation: Compute network averages dynamically
+
+    function calculateNetworkAverages() {
+    const allIds = Object.keys(deviceTemperatures);
+    const validTemps = Object.values(deviceTemperatures).filter(t => t !== null);
+
+    if (validTemps.length > 0) {
+        const sum = validTemps.reduce((acc, curr) => acc + curr, 0);
+        document.getElementById('avg-temp').innerText = `${Math.round(sum / validTemps.length)}°C`;
+    } else {
+        document.getElementById('avg-temp').innerText = '--°C';
+    }
+
+    // Health = % of devices reporting temperature data (i.e. actually online)
+    const healthPct = allIds.length > 0 
+        ? Math.round((validTemps.length / allIds.length) * 100) 
+        : 100;
+    document.getElementById('system-health').innerText = `${healthPct}%`;
+}
+
+function getSLMonth() {
+    const sl = new Date(Date.now() + 5.5 * 60 * 60 * 1000);
+    return sl.toISOString().slice(0, 7); // YYYY-MM
+}
+
+function getSLDate() {
+    const sl = new Date(Date.now() + 5.5 * 60 * 60 * 1000);
+    return sl.toISOString().slice(0, 10); // YYYY-MM-DD
+}
+
+async function checkAndRollup(deviceId) {
+    try {
+        const today = getSLDate();
+        const lastResetSnap = await get(ref(db, `devices/${deviceId}/last_reset`));
+        if (lastResetSnap.val() === today) return; // already rolled up today
+
+        const dEnergySnap = await get(ref(db, `devices/${deviceId}/environment/d_energy`));
+        const dEnergy = parseFloat(dEnergySnap.val() || 0);
+
+        const monthKey = getSLMonth();
+        const monthlySnap = await get(ref(db, `devices/${deviceId}/monthly_energy/${monthKey}`));
+        const existing = parseFloat(monthlySnap.val() || 0);
+
+        const updates = {};
+        updates[`devices/${deviceId}/monthly_energy/${monthKey}`] = parseFloat((existing + dEnergy).toFixed(3));
+        updates[`devices/${deviceId}/environment/d_energy`] = 0;
+        updates[`devices/${deviceId}/last_reset`] = today;
+
+        await update(ref(db), updates);
+    } catch (e) {
+        console.error('Rollup failed for', deviceId, e);
+    }
+}
+
+function updateMonthlyDisplay() {
+    const list = document.getElementById('monthly-energy-list');
+    let total = 0;
+    list.innerHTML = '';
+    Object.keys(deviceMonthlyEnergy).forEach(id => {
+        const { name, value } = deviceMonthlyEnergy[id];
+        total += value;
+        list.innerHTML += `
+            <div class="bg-white/5 border border-white/10 p-6 rounded-2xl flex justify-between items-center">
+                <div>
+                    <span class="text-xs font-bold uppercase opacity-50 block mb-1">Device</span>
+                    <span class="font-bold text-lg">${name}</span>
+                </div>
+                <span class="text-2xl font-black font-['Manrope'] text-[#54e98a]">${value.toFixed(2)} kWh</span>
+            </div>`;
+    });
+    document.getElementById('total-monthly').innerText = `${total.toFixed(2)} kWh`;
+}
+
+
+    document.getElementById('logout-btn').addEventListener('click', () => signOut(auth));
+</script>
+
+
+
+</body>
+</html>

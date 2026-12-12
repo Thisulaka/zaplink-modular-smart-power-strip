@@ -1,5 +1,6 @@
 # ── Secrets (never commit) ─────────────────────────────
 firmware/master-esp32/include/secrets.h
+dashboard/firebase-config.js
 
 # ── Local-only material kept out of the repo ───────────
 _to_delete/

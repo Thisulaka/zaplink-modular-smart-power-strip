@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                colors: {
+                  "tertiary-container": "#ff9687",
+                  "secondary-container": "#2d2fc6",
+                  "on-secondary": "#0b00aa",
+                  "inverse-surface": "#dde2f6",
+                  "outline": "#869486",
+                  "on-tertiary-container": "#8e0505",
+                  "on-tertiary": "#690001",
+                  "error-container": "#93000a",
+                  "inverse-primary": "#006d37",
+                  "secondary": "#c0c1ff",
+                  "background": "#0d1321",
+                  "surface-container-highest": "#2f3444",
+                  "surface-tint": "#4ae183",
+                  "on-tertiary-fixed": "#410000",
+                  "on-tertiary-fixed-variant": "#910807",
+                  "primary-container": "#2ecc71",
+                  "primary-fixed-dim": "#4ae183",
+                  "surface-container-low": "#161b2a",
+                  "surface": "#0d1321",
+                  "primary-fixed": "#6bfe9c",
+                  "on-secondary-fixed-variant": "#2a2cc3",
+                  "on-error-container": "#ffdad6",
+                  "on-surface-variant": "#bbcbbb",
+                  "outline-variant": "#3d4a3e",
+                  "on-surface": "#dde2f6",
+                  "on-error": "#690005",
+                  "surface-container-lowest": "#080e1c",
+                  "on-background": "#dde2f6",
+                  "surface-variant": "#2f3444",
+                  "on-secondary-fixed": "#04006d",
+                  "error": "#ffb4ab",
+                  "surface-container": "#1a1f2e",
+                  "secondary-fixed": "#e1e0ff",
+                  "primary": "#54e98a",
+                  "on-secondary-container": "#afb2ff",
+                  "tertiary-fixed": "#ffdad5",
+                  "on-primary-container": "#005027",
+                  "inverse-on-surface": "#2a303f",
+                  "tertiary": "#ffbfb5",
+                  "secondary-fixed-dim": "#c0c1ff",
+                  "on-primary-fixed": "#00210c",
+                  "on-primary-fixed-variant": "#005228",
+                  "on-primary": "#003919",
+                  "surface-dim": "#0d1321",
+                  "surface-bright": "#333948",
+                  "surface-container-high": "#242a39",
+                  "tertiary-fixed-dim": "#ffb4a9"
+                },
+                fontFamily: {
+                  "headline": ["Manrope"],
+                  "body": ["Inter"],
+                  "label": ["Inter"]
+                },
+                borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+              },
+            },
+          }
+    </script>
+    <style>
+        @keyframes dot-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.4; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+        .dot {
+            animation: dot-pulse 1.5s infinite ease-in-out;
+        }
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .liquid-light { background: linear-gradient(135deg, #54e98a 0%, #2ecc71 100%); }
+        body { min-height: max(884px, 100dvh); }
+    </style>
+</head>
+
+<body class="bg-surface-dim text-on-surface font-body selection:bg-primary selection:text-on-primary-fixed min-h-screen">
+
+<header class="bg-[#0d1321] fixed top-0 w-full z-[100] border-b border-outline-variant/10">
+    <div class="flex justify-between items-center px-6 py-4 w-full">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant/20">
+                <img id="user-avatar" alt="User profile photo" class="w-full h-full object-cover" src=""/>
+            </div>
+        </div>
+        <h1 class="font-['Manrope'] font-black tracking-[0.2em] text-[#54e98a] text-xl">ZapLink</h1>
+        <button id="logout-btn" class="text-slate-500 hover:text-red-400 transition-colors">
+            <span class="material-symbols-outlined">logout</span>
+        </button>
+    </div>
+</header>
+
+<main class="pt-24 pb-32 px-6 max-w-5xl mx-auto">
+    <section class="mb-12">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+            <div class="flex flex-col gap-2">
+                <span class="font-label text-[10px] tracking-[0.2em] uppercase text-primary font-bold">Network Status: Optimized</span>
+                <h2 class="font-headline font-extrabold text-4xl lg:text-5xl tracking-tight text-on-surface">Connected Devices</h2>
+                <p class="text-on-surface-variant mt-2 max-w-md">Real-time telemetry from your active power network.</p>
+            </div>
+            <button onclick="document.getElementById('add-modal').classList.remove('hidden')" class="bg-surface-container hover:bg-surface-container-high text-primary border border-primary/20 px-6 py-3 rounded-full flex items-center gap-2 transition-all font-bold text-sm">
+                <span class="material-symbols-outlined">add_circle</span>
+                Add Secondary Device
+            </button>
+        </div>
+    </section>
+
+    <div id="hub-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="loading-state" class="col-span-full flex flex-col items-center justify-center py-20 gap-4">
+            <div class="flex gap-2">
+                <div class="dot w-3 h-3 bg-primary rounded-full"></div>
+                <div class="dot w-3 h-3 bg-primary rounded-full"></div>
+                <div class="dot w-3 h-3 bg-primary rounded-full"></div>
+            </div>
+            <span class="text-[10px] font-label uppercase tracking-[0.3em] text-on-surface-variant animate-pulse">
+                Synchronizing with Grid
+            </span>
+        </div>
+    </div>
+
+    <section class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div class="relative aspect-square max-w-[300px] flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full border-[12px] border-surface-container-highest"></div>
+            <div class="absolute inset-0 rounded-full border-[12px] border-primary border-r-transparent border-b-transparent -rotate-45"></div>
+            <div class="text-center">
+                <span id="total-draw-display" class="block font-headline font-black text-6xl text-primary tracking-tighter">0.00</span>
+                <span class="font-label text-xs tracking-[0.3em] uppercase text-on-surface-variant">Total kW</span>
+            </div>
+        </div>
+        <div class="space-y-6">
+            <h4 class="font-headline font-bold text-2xl">Network Efficiency</h4>
+            <p class="text-on-surface-variant leading-relaxed">
+                The Monolith network is currently distributing <span id="summary-kw-text" class="text-primary font-bold">0.00 kW</span> across active hubs.
+            </p>
+            <div class="flex gap-4">
+                <div class="bg-surface-container-low px-4 py-3 rounded-md flex-1">
+                    <span class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase block mb-1">Status</span>
+                    <span class="text-primary font-bold">STABLE</span>
+                </div>
+                <div class="bg-surface-container-low px-4 py-3 rounded-md flex-1">
+                    <span class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase block mb-1">Uptime</span>
+                    <span class="text-primary font-bold">99.9%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="add-modal" class="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-6">
+    <div class="bg-surface-container-low w-full max-w-sm rounded-2xl p-8 border border-white/10 shadow-2xl">
+        <h3 class="font-headline font-bold text-2xl mb-2 text-on-surface">Add New Device</h3>
+        <p class="text-on-surface-variant text-xs mb-6">Enter the hardware serial to link a secondary unit.</p>
+        
+        <form id="add-device-form" class="space-y-4">
+            <input id="newDeviceId" required class="w-full bg-surface-container-lowest border-none rounded-lg py-4 px-4 text-on-surface focus:ring-2 focus:ring-primary/20 outline-none" placeholder="e.g. SUB-001" type="text"/>
+            
+            <div class="flex gap-3 mt-6">
+                <button type="button" onclick="document.getElementById('add-modal').classList.add('hidden')" class="flex-1 py-3 text-sm font-bold text-on-surface-variant hover:text-white transition-colors">Cancel</button>
+                <button id="add-submit-btn" type="submit" class="flex-1 bg-primary text-[#00210c] font-bold py-3 rounded-lg shadow-lg hover:scale-105 transition-all text-sm">Link Device</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<nav class="fixed bottom-8 w-full flex justify-around items-center z-50">
+    <div class="bg-[#1a1f2e]/70 backdrop-blur-xl fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] rounded-full max-w-md flex justify-around items-center py-2 shadow-[0_20px_40px_rgba(0,0,0,0.4)] px-2">
+        <a class="flex flex-col items-center justify-center text-slate-400 px-6 py-2 hover:text-white" href="overview.html">
+            <span class="material-symbols-outlined mb-1">grid_view</span>
+            <span class="font-['Inter'] font-medium text-[10px] tracking-widest uppercase">Overview</span>
+        </a>
+        <a class="flex flex-col items-center justify-center bg-[#2ecc71] text-[#00210c] rounded-full px-6 py-2 shadow-[0_0_15px_rgba(84,233,138,0.3)]" href="devices.html">
+            <span class="material-symbols-outlined mb-1">power</span>
+            <span class="font-['Inter'] font-medium text-[10px] tracking-widest uppercase">Devices</span>
+        </a>
+    </div>
+</nav>
+
+<script type="module">
+    import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app-check.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
+    import { getDatabase, ref, onValue, get, update } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-database.js";
+    import { firebaseConfig, RECAPTCHA_SITE_KEY } from "./firebase-config.js";
+
+        const app = initializeApp(firebaseConfig);
+
+    initializeAppCheck(app, {
+        provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+        isTokenAutoRefreshEnabled: true
+        });
+
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const container = document.getElementById('hub-container');
+    
+    let currentUserUid = null;
+    let totalDrawMap = {}; // Tracks values of all active devices to calculate accurate sum
+
+    onAuthStateChanged(auth, (user) => {
+    if (user) {
+        currentUserUid = user.uid;
+        document.getElementById('user-avatar').src = 
+            `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.uid}`;
+        fetchUserDevices(user.uid);
+    } else {
+        window.location.href = 'index.html';
+    }
+    });
+
+
+    /*onAuthStateChanged(auth, (user) => {
+        if (user) {
+            currentUserUid = user.uid;
+            fetchUserDevices(user.uid);
+        } else {
+            window.location.href = 'index.html';
+        }
+    });*/
+
+    async function fetchUserDevices(uid) {
+        // Look up the whole user metadata to catch both primary and secondary devices
+        const userMetaRef = ref(db, `user_metadata/${uid}`);
+        
+        onValue(userMetaRef, (snapshot) => {
+            const userData = snapshot.val();
+            const container = document.getElementById('hub-container');
+            container.innerHTML = ""; // Clear loader
+
+            if (userData && userData.assigned_device) {
+                // Setup original Primary Device
+                setupDeviceListener(userData.assigned_device);
+            } else {
+                container.innerHTML = "<p class='text-on-surface-variant col-span-full text-center'>No devices linked to this account.</p>";
+            }
+
+            // Setup all linked Secondary Devices
+            if (userData && userData.secondary_devices) {
+                Object.keys(userData.secondary_devices).forEach(id => {
+                    setupDeviceListener(id);
+                });
+            }
+        });
+    }
+
+
+    function setupDeviceListener(id) {
+        const deviceRef = ref(db, `devices/${id}`);
+        
+        onValue(deviceRef, (snapshot) => {
+            const data = snapshot.val();
+            if (!data) return;
+
+            // 1. SAFELY GRAB THE NEW VARIABLE FROM THE DATABASE
+            const deviceTotalPower = data.environment?.d_power || 0;
+
+            // 2. UPDATE GLOBAL SUMMARY USING THE NEW VARIABLE
+            totalDrawMap[id] = parseFloat(deviceTotalPower);
+            let sumKw = 0;
+            for (let key in totalDrawMap) {
+                sumKw += totalDrawMap[key];
+            }
+            const displayDraw = sumKw.toFixed(2);
+            document.getElementById('total-draw-display').innerText = displayDraw;
+            document.getElementById('summary-kw-text').innerText = displayDraw + " kW";
+
+            // Determine page and icon based on device type
+            const deviceType = data.type || 'primary';
+            const targetPage = 'primary.html';
+            //const targetPage = (deviceType === 'primary') ? 'primary.html' : 'secondary.html';
+            const icon = (deviceType === 'primary') ? 'power' : 'hub';
+            const deviceName = (data.info && data.info.name) ? data.info.name : 'Unnamed Device';
+
+            let card = document.getElementById(`device-card-${id}`);
+            
+            // 3. INJECT THE NEW VARIABLE INTO THE DEVICE CARD HTML
+            const cardContent = `
+                <div onclick="location.href='${targetPage}?id=${id}'" class="bg-surface-container rounded-lg p-8 flex flex-col justify-between min-h-[220px] cursor-pointer hover:bg-surface-container-high transition-all group border-none">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex flex-col">
+                                <h3 class="font-headline font-bold text-xl text-on-surface">${deviceName}</h3>
+                                <span class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase mt-1">ID: ${id}</span>
+                            </div>
+                            <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">${icon}</span>
+                        </div>
+                    </div>
+                    <div class="mt-auto">
+                        <span class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase mb-1 block">Live Draw</span>
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-headline font-extrabold text-5xl text-primary tracking-tighter">${parseFloat(deviceTotalPower).toFixed(2)}</span>
+                            <span class="font-headline font-bold text-xl text-primary/60">kW</span>
+                        </div>
+                    </div>
+                </div>`;
+
+            if (card) {
+                card.innerHTML = cardContent;
+            } else {
+                container.insertAdjacentHTML('beforeend', `<div id="device-card-${id}">${cardContent}</div>`);
+            }
+        });
+    }
+
+
+
+    // Modal Add Device Logic
+    document.getElementById('add-device-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const newId = document.getElementById('newDeviceId').value.trim();
+        const submitBtn = document.getElementById('add-submit-btn');
+
+        if (!currentUserUid) return;
+
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Checking...";
+
+        try {
+            // Check if Device ID is already taken by someone else
+            const checkRef = ref(db, `registered_devices/${newId}`);
+            const checkSnap = await get(checkRef);
+
+            if (checkSnap.exists()) {
+                throw new Error("ERROR: This Device ID is already registered to another user.");
+            }
+
+            // Atomic Lock - Assign to user's secondary_devices node and lock in registered_devices
+            const updates = {};
+            updates[`user_metadata/${currentUserUid}/secondary_devices/${newId}`] = true;
+            updates[`registered_devices/${newId}`] = currentUserUid;
+
+            await update(ref(db), updates);
+
+            // Clean up UI
+            document.getElementById('add-modal').classList.add('hidden');
+            document.getElementById('add-device-form').reset();
+            
+        } catch (error) {
+            alert(error.message);
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Link Device";
+        }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => signOut(auth));
+</script>
+
+</body>
+</html>

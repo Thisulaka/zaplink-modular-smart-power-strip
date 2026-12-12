@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#ff9687",
+              "secondary-container": "#2d2fc6",
+              "on-secondary": "#0b00aa",
+              "inverse-surface": "#dde2f6",
+              "outline": "#869486",
+              "on-tertiary-container": "#8e0505",
+              "on-tertiary": "#690001",
+              "error-container": "#93000a",
+              "inverse-primary": "#006d37",
+              "secondary": "#c0c1ff",
+              "background": "#0d1321",
+              "surface-container-highest": "#2f3444",
+              "surface-tint": "#4ae183",
+              "on-tertiary-fixed": "#410000",
+              "on-tertiary-fixed-variant": "#910807",
+              "primary-container": "#2ecc71",
+              "primary-fixed-dim": "#4ae183",
+              "surface-container-low": "#161b2a",
+              "surface": "#0d1321",
+              "primary-fixed": "#6bfe9c",
+              "on-secondary-fixed-variant": "#2a2cc3",
+              "on-error-container": "#ffdad6",
+              "on-surface-variant": "#bbcbbb",
+              "outline-variant": "#3d4a3e",
+              "on-surface": "#dde2f6",
+              "on-error": "#690005",
+              "surface-container-lowest": "#080e1c",
+              "on-background": "#dde2f6",
+              "surface-variant": "#2f3444",
+              "on-secondary-fixed": "#04006d",
+              "error": "#ffb4ab",
+              "surface-container": "#1a1f2e",
+              "secondary-fixed": "#e1e0ff",
+              "primary": "#54e98a",
+              "on-secondary-container": "#afb2ff",
+              "tertiary-fixed": "#ffdad5",
+              "on-primary-container": "#005027",
+              "inverse-on-surface": "#2a303f",
+              "tertiary": "#ffbfb5",
+              "secondary-fixed-dim": "#c0c1ff",
+              "on-primary-fixed": "#00210c",
+              "on-primary-fixed-variant": "#005228",
+              "on-primary": "#003919",
+              "surface-dim": "#0d1321",
+              "surface-bright": "#333948",
+              "surface-container-high": "#242a39",
+              "tertiary-fixed-dim": "#ffb4a9"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        background-color: #0d1321;
+        color: #dde2f6;
+        font-family: 'Inter', sans-serif;
+      }
+      .electric-glow {
+        box-shadow: 0 0 20px rgba(84, 233, 138, 0.15);
+      }
+      .monolith-gradient {
+        background: linear-gradient(135deg, #54e98a 0%, #2ecc71 100%);
+      }
+    </style>
+<style>
+    @keyframes dot-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.3); opacity: 1; }
+    }
+    .dot {
+      animation: dot-pulse 1.5s infinite ease-in-out;
+    }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32 overflow-x-hidden">
+<header class="bg-[#161b2a] no-border shadow-none fixed top-0 left-0 w-full z-50">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button id="back-btn" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-primary">chevron_left</span>
+</button>
+<h1 class="font-['Manrope'] font-black tracking-[0.2em] text-[#54e98a] text-xl">ZapLink</h1>
+</div>
+<div class="text-on-surface">
+<span id="header-device-name" class="font-['Manrope'] font-bold tracking-tight text-xl">Loading...</span>
+</div>
+<button onclick="window.openRenamePanel()" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:text-[#54e98a] transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+</header>
+<main class="mt-24 px-6 max-w-5xl mx-auto space-y-12">
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-8 bg-surface-container-low rounded-lg p-8 flex flex-col justify-between min-h-[320px] relative overflow-hidden">
+<div class="relative z-10">
+<p class="font-label text-[10px] tracking-widest uppercase text-primary/60 mb-2">Real-time Power Load</p>
+<h2 id="main-power-display" class="font-headline font-extrabold text-7xl md:text-9xl text-primary leading-none tracking-tighter">
+                        0.00<span class="text-3xl font-medium ml-2 opacity-50 uppercase tracking-normal">kW</span>
+</h2>
+</div>
+<div class="relative z-10 flex items-center gap-4 mt-8">
+<div class="px-4 py-2 bg-primary/10 rounded-full border border-primary/20 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-primary font-label text-xs font-bold uppercase tracking-wider">Operational</span>
+</div>
+<div class="text-on-surface-variant text-xs font-medium">98% Capacity Efficiency</div>
+</div>
+<div class="absolute -right-12 -bottom-12 w-64 h-64 monolith-gradient opacity-10 blur-3xl rounded-full"></div>
+</div>
+<div class="md:col-span-4 flex flex-col gap-6">
+<div class="flex-1 bg-surface-container rounded-lg p-6 flex flex-col justify-center">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-secondary" data-icon="bolt">bolt</span>
+<p class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant">Current Draw</p>
+</div>
+<div id="current-display" class="font-headline font-bold text-4xl text-on-surface">
+                        0.00<span class="text-lg font-medium ml-1 opacity-50">A</span>
+</div>
+</div>
+<div class="flex-1 bg-surface-container rounded-lg p-6 flex flex-col justify-center">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-error" data-icon="device_thermostat">device_thermostat</span>
+<p class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant">Internal Temp</p>
+</div>
+<div id="temp-display" class="font-headline font-bold text-4xl text-on-surface">
+                        0<span class="text-lg font-medium ml-1 opacity-50">°C</span>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-8">
+
+  <div class="flex items-center justify-between px-2 gap-3">
+<div>
+<h3 class="font-headline text-2xl font-bold tracking-tight">Socket Control</h3>
+<p class="text-on-surface-variant text-sm">Manage individual nodes and per-unit distribution</p>
+</div>
+<button onclick="window.openTimerPanel()" class="bg-surface-container hover:bg-surface-container-high text-primary border border-primary/20 px-4 py-2 rounded-full flex items-center gap-2 transition-all font-bold text-sm">
+    <span class="material-symbols-outlined" style="font-size:18px">timer</span>
+    Set Times
+</button>
+</div>
+
+
+<div id="sockets-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  <div id="loading-state" class="col-span-full flex flex-col items-center justify-center py-20 gap-4">
+    <div class="flex gap-2">
+        <div class="dot w-3 h-3 bg-primary rounded-full"></div>
+        <div class="dot w-3 h-3 bg-primary rounded-full"></div>
+        <div class="dot w-3 h-3 bg-primary rounded-full"></div>
+    </div>
+    <span class="text-[10px] font-label uppercase tracking-[0.3em] text-on-surface-variant animate-pulse">
+        Synchronizing with Grid
+    </span>
+</div>
+</div>
+
+</section>
+
+<section class="space-y-6">
+  <div class="px-2">
+      <h3 class="font-headline text-2xl font-bold tracking-tight">Power Breakdown</h3>
+      <p class="text-on-surface-variant text-sm">Accumulated power usage per socket</p>
+  </div>
+  <div class="bg-surface-container-low rounded-lg p-4 sm:p-6">
+    <div class="relative h-52 sm:h-64">
+        <canvas id="socketPowerChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<div id="timer-panel" class="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-6">
+  <div class="bg-surface-container-low w-full max-w-sm rounded-2xl p-8 border border-white/10 shadow-2xl">
+      <div class="flex justify-between items-center mb-6">
+          <div>
+              <h3 class="font-headline font-bold text-xl text-on-surface">Set Socket Timers</h3>
+              <p class="text-on-surface-variant text-xs mt-1">Timer starts when socket is switched on</p>
+          </div>
+          <button onclick="document.getElementById('timer-panel').classList.add('hidden')" class="text-slate-500 hover:text-white transition-colors">
+              <span class="material-symbols-outlined">close</span>
+          </button>
+      </div>
+      <div id="timer-socket-list" class="space-y-1"></div>
+  </div>
+</div>
+
+<div id="rename-panel" class="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-6">
+  <div class="bg-surface-container-low w-full max-w-sm rounded-2xl p-8 border border-white/10 shadow-2xl">
+      <div class="flex justify-between items-center mb-6">
+          <div>
+              <h3 class="font-headline font-bold text-xl text-on-surface">Rename Device</h3>
+              <p class="text-on-surface-variant text-xs mt-1">Enter a new name for this device</p>
+          </div>
+          <button onclick="document.getElementById('rename-panel').classList.add('hidden')" class="text-slate-500 hover:text-white transition-colors">
+              <span class="material-symbols-outlined">close</span>
+          </button>
+      </div>
+      <div class="space-y-4">
+          <input id="rename-input" type="text" placeholder="Device name" class="w-full bg-surface-container-lowest border-none rounded-lg py-3 px-4 text-on-surface focus:ring-1 focus:ring-primary/20 outline-none"/>
+          <div class="flex gap-3">
+              <button type="button" onclick="document.getElementById('rename-panel').classList.add('hidden')" class="flex-1 py-3 text-sm font-bold text-on-surface-variant hover:text-white transition-colors">Cancel</button>
+              <button onclick="window.confirmRename()" class="flex-1 bg-primary text-[#00210c] font-bold py-3 rounded-lg text-xs hover:scale-105 transition-all">Save</button>
+          </div>
+      </div>
+  </div>
+</div>
+
+
+</main>
+<nav class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-50">
+  <div class="bg-[#1a1f2e]/70 backdrop-blur-xl rounded-full shadow-[0_20px_40px_rgba(0,0,0,0.4)] px-4 py-2 flex justify-around items-center">
+    <a class="flex flex-col items-center justify-center text-slate-400 px-6 py-2 hover:text-white transition-all" href="overview.html">
+      <span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+      <span class="font-['Inter'] font-medium text-[10px] tracking-widest uppercase mt-1">Overview</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-[#2ecc71] text-[#00210c] rounded-full px-6 py-2 transition-all duration-300 shadow-[0_0_15px_rgba(84,233,138,0.3)] scale-90 active:scale-95" href="devices.html">
+      <span class="material-symbols-outlined" data-icon="power" style="font-variation-settings: 'FILL' 1;">power</span>
+      <span class="font-['Inter'] font-medium text-[10px] tracking-widest uppercase mt-1">Devices</span>
+    </a>
+  </div>
+</nav>
+
+
+<div class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none opacity-30">
+<div class="absolute top-[10%] left-[-10%] w-[500px] h-[500px] bg-secondary-container blur-[120px] rounded-full opacity-20"></div>
+<div class="absolute bottom-[20%] right-[-5%] w-[400px] h-[400px] bg-primary blur-[120px] rounded-full opacity-10"></div>
+</div>
+
+<script type="module">
+  import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app-check.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
+  import { getDatabase, ref, onValue, update, get } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-database.js";
+    import { firebaseConfig, RECAPTCHA_SITE_KEY } from "./firebase-config.js";
+
+  let socketPowerChart = null;
+  let activeDeviceId = null;
+  let latestSocketsData = {};
+
+    const app = initializeApp(firebaseConfig);
+
+  initializeAppCheck(app, {
+        provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+        isTokenAutoRefreshEnabled: true
+    });
+
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const targetDeviceId = urlParams.get('id');
+
+  onAuthStateChanged(auth, (user) => {
+      if (!user) {
+          window.location.href = 'index.html';
+      } else if (targetDeviceId) {
+          // Normal Flow: ID passed from devices.html
+          startDeviceListener(targetDeviceId);
+      } else {
+          // Fallback Flow: Opened directly, fetch their default primary device
+          const fallbackRef = ref(db, `user_metadata/${user.uid}/assigned_device`);
+          get(fallbackRef).then((snap) => {
+              if (snap.exists()) {
+                  startDeviceListener(snap.val());
+              } else {
+                  window.location.href = 'devices.html';
+              }
+          }).catch(() => {
+              window.location.href = 'devices.html';
+          });
+      }
+  });
+
+
+  function startDeviceListener(deviceId) {
+      const deviceRef = ref(db, `devices/${deviceId}`);
+      
+      onValue(deviceRef, (snapshot) => {
+          const data = snapshot.val();
+          
+          if (!data) return;
+
+          // Update Top Level Environment Info
+          document.getElementById('header-device-name').innerText = data.info?.name || 'Main Strip';
+          
+          if(data.environment) {
+              if(data.environment.temperature) document.getElementById('temp-display').innerHTML = `${data.environment.temperature}<span class="text-lg font-medium ml-1 opacity-50">°C</span>`;
+              
+          }
+
+          const socketsContainer = document.getElementById('sockets-container');
+          socketsContainer.innerHTML = ''; 
+          activeDeviceId = deviceId;
+          
+          
+          if (data.sockets) {
+            latestSocketsData = data.sockets;
+            let html = '';
+            Object.keys(data.sockets).forEach(socketId => {
+                const socket = data.sockets[socketId];
+                const isOn = socket.state === 'ON';
+                const cardOpacityClass = isOn ? '' : 'opacity-60 bg-surface-container-low/50';
+                const hoverClass = isOn ? 'hover:bg-surface-container-high transition-all' : '';
+                const iconBg = isOn ? 'bg-primary/10' : 'bg-surface-container-highest';
+                const iconColor = isOn ? 'text-primary' : 'text-on-surface-variant';
+                const stateText = isOn ? 'Active' : 'Inactive';
+                const stateTextColor = isOn ? 'text-primary' : 'text-on-surface-variant';
+                //const toggleBg = isOn ? 'bg-primary' : 'bg-surface-container-highest';
+                const toggleBg = isOn ? 'bg-primary' : 'bg-red-300';
+                const knobTranslate = isOn ? 'translate-x-6' : 'translate-x-0';
+                const currentDraw = socket.current || '0.00';
+
+                let timerBadge = '';
+                if (socket.timer_request && socket.timer_ends_at > 0) {
+                  const remainingMs = socket.timer_ends_at - Date.now();
+                  if (remainingMs > 0) {
+                      const remainingMins = Math.ceil(remainingMs / 60000);
+                      const h = Math.floor(remainingMins / 60);
+                      const m = remainingMins % 60;
+                      const timeStr = h > 0 ? `${h}h ${m}m` : `${m}m`;
+                      timerBadge = `
+                <div class="flex items-center gap-1 mt-1 mb-2">
+                    <span class="material-symbols-outlined text-secondary" style="font-size:14px">timer</span>
+                    <span class="text-xs text-secondary font-bold">${timeStr} remaining</span>
+                </div>`;
+                  } else {
+                      timerBadge = `
+                <div class="flex items-center gap-1 mt-1 mb-2">
+                    <span class="material-symbols-outlined text-error" style="font-size:14px">timer_off</span>
+                    <span class="text-xs text-error font-bold">Expired — awaiting device</span>
+                </div>`;
+                  }
+                }
+
+
+
+                html += `
+                    <div class="bg-surface-container rounded-lg p-6 flex flex-col justify-between gap-6 ${cardOpacityClass} ${hoverClass} group">
+                        <div class="flex justify-between items-start">
+                            <div class="p-3 ${iconBg} rounded-md">
+                                <span class="material-symbols-outlined ${iconColor}" style="font-variation-settings: 'FILL' ${isOn ? '1' : '0'};">power</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold ${stateTextColor} uppercase tracking-tighter">${stateText}</span>
+                                <div onclick="window.toggleSocketState('${deviceId}', '${socketId}', '${socket.state}')" class="w-12 h-6 ${toggleBg} rounded-full relative p-1 cursor-pointer transition-colors flex items-center">
+                                    <div class="w-4 h-4 rounded-full bg-white transition-all duration-300 transform ${knobTranslate}"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-headline font-bold text-lg mb-1">${socket.name || socketId}</h4>
+                            ${timerBadge}
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-2xl font-headline font-bold">${currentDraw}</span>
+                                <span class="text-xs font-label uppercase opacity-40">A Draw</span>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+
+
+
+
+          // Build power chart
+          if (data.sockets) {
+              const chartLabels = [];
+              const chartData = [];
+
+              Object.keys(data.sockets).forEach(socketId => {
+                  const socket = data.sockets[socketId];
+                  chartLabels.push(socket.name || socketId);
+                  chartData.push(parseFloat(socket.power || 0));
+              });
+
+              const ctx = document.getElementById('socketPowerChart').getContext('2d');
+              if (socketPowerChart) socketPowerChart.destroy();
+
+              const isMobile = window.innerWidth < 640;
+
+              // Gradient direction: top→bottom on desktop, right→left on mobile
+              const grad = isMobile
+                  ? ctx.createLinearGradient(300, 0, 0, 0)
+                  : ctx.createLinearGradient(0, 0, 0, 300);
+              grad.addColorStop(0, 'rgba(84, 233, 138, 0.9)');
+              grad.addColorStop(1, 'rgba(46, 204, 113, 0.2)');
+
+              // Active sockets get gradient, inactive get dimmed
+              const chartColors = Object.keys(data.sockets).map(socketId =>
+                  data.sockets[socketId].state === 'ON' ? grad : 'rgba(255,255,255,0.07)'
+              );
+
+              socketPowerChart = new Chart(ctx, {
+                  type: 'bar',
+                  data: {
+                      labels: chartLabels,
+                      datasets: [{
+                          data: chartData,
+                          backgroundColor: chartColors,
+                          borderColor: 'rgba(84, 233, 138, 0.6)',
+                          borderWidth: 1,
+                          borderRadius: 6,
+                          borderSkipped: false,
+                          maxBarThickness: isMobile ? 22 : 55
+                      }]
+                  },
+                  options: {
+                      indexAxis: isMobile ? 'y' : 'x',
+                      responsive: true,
+                      maintainAspectRatio: false,
+                      plugins: {
+                          legend: { display: false }
+                      },
+                      scales: {
+                          x: {
+                              ticks: { color: '#bbcbbb', font: { size: isMobile ? 11 : 12 } },
+                              grid: { display: false },
+                              border: { display: true, color: '#3d4a3e' }
+                          },
+                          y: {
+                              ticks: { color: '#bbcbbb', font: { size: isMobile ? 11 : 12 } },
+                              grid: { display: false },
+                              border: { display: true, color: '#3d4a3e' },
+                              beginAtZero: true
+                          }
+                      }
+                  }
+              });
+          }
+
+            socketsContainer.innerHTML = html;
+        }
+
+          const totalPower = data.environment?.d_power || 0;
+          const totalCurrent = data.environment?.d_current || 0;
+
+          document.getElementById('main-power-display').innerHTML = `${parseFloat(totalPower).toFixed(2)}<span class="text-3xl font-medium ml-2 opacity-50 uppercase tracking-normal">kW</span>`;
+          document.getElementById('current-display').innerHTML = `${parseFloat(totalCurrent).toFixed(2)}<span class="text-lg font-medium ml-1 opacity-50">A</span>`;
+          
+        });
+  }
+
+
+  window.toggleSocketState = (deviceId, socketId, currentState) => {
+      const newState = currentState === 'ON' ? 'OFF' : 'ON';
+      update(ref(db, `devices/${deviceId}/sockets/${socketId}`), { 
+          state: newState 
+      });
+      if (newState === 'OFF') {
+          // If turning OFF, also clear any existing timer requests
+          update(ref(db, `devices/${deviceId}/sockets/${socketId}`), { 
+              timer_request: false,
+              timer_minutes: 0,
+              timer_ends_at: 0
+          });
+      };
+  };
+
+  window.openTimerPanel = () => {
+    const list = document.getElementById('timer-socket-list');
+    list.innerHTML = '';
+    Object.keys(latestSocketsData).forEach(socketId => {
+        const socket = latestSocketsData[socketId];
+        const name = socket.name || socketId;
+        list.innerHTML += `
+            <div class="flex items-center gap-2 py-3 border-b border-white/5 last:border-0">
+                <span class="text-sm font-bold text-on-surface flex-1 truncate">${name}</span>
+                <input id="h-${socketId}" type="number" min="0" max="23" placeholder="h"
+
+                    class="w-12 bg-surface-container-lowest border-none rounded-lg py-2 px-2 text-on-surface focus:ring-1 focus:ring-primary/20 outline-none"/>
+
+                <input id="m-${socketId}" type="number" min="0" max="59" placeholder="m"
+
+                    class="w-12 bg-surface-container-lowest border-none rounded-lg py-2 px-2 text-on-surface focus:ring-1 focus:ring-primary/20 outline-none"/>
+
+                <button onclick="window.setSocketTimer('${socketId}')"
+                    class="bg-primary text-[#00210c] font-bold px-3 py-2 rounded-lg text-xs hover:scale-105 transition-all">
+                    Set
+                </button>
+            </div>`;
+    });
+    document.getElementById('timer-panel').classList.remove('hidden');
+  };
+
+  window.setSocketTimer = (socketId) => {
+      const h = parseInt(document.getElementById(`h-${socketId}`).value) || 0;
+      const m = parseInt(document.getElementById(`m-${socketId}`).value) || 0;
+      const totalMinutes = (h * 60) + m;
+      if (totalMinutes === 0) return;
+
+      if (totalMinutes > 1440) {
+          alert('Maximum timer duration is 24 hours.');
+          return;
+      }
+
+      const timerEndsAt = Date.now() + (totalMinutes * 60 * 1000);
+
+      update(ref(db, `devices/${activeDeviceId}/sockets/${socketId}`), {
+          timer_ends_at: timerEndsAt,
+          timer_minutes: totalMinutes,
+          timer_request: true
+      });
+      document.getElementById('timer-panel').classList.add('hidden');
+  };
+
+  window.openRenamePanel = () => {
+      const currentName = document.getElementById('header-device-name').innerText;
+      document.getElementById('rename-input').value = currentName;
+      document.getElementById('rename-panel').classList.remove('hidden');
+      document.getElementById('rename-input').focus();
+  };
+
+  window.confirmRename = () => {
+      const newName = document.getElementById('rename-input').value.trim();
+      if (!newName) return;
+      
+      update(ref(db, `devices/${activeDeviceId}/info`), {
+          name: newName
+      }).then(() => {
+          document.getElementById('rename-panel').classList.add('hidden');
+          document.getElementById('header-device-name').innerText = newName;
+      }).catch((error) => {
+          console.error('Failed to rename device:', error);
+          alert('Failed to rename device. Please try again.');
+      });
+  };
+
+  // Back button routing
+  document.getElementById('back-btn').addEventListener('click', () => {
+      window.location.href = 'devices.html';
+  });
+</script>
+
+</body></html>
